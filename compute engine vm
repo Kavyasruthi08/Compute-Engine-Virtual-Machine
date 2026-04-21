@@ -1,0 +1,85 @@
+🖥️ What You’re Doing (Simple Idea)
+
+You will:
+
+Create a VM (virtual machine) in Google Cloud
+❌ WITHOUT a public (external) IP
+✅ Enable Private Google Access so it can still reach Google services securely
+🧠 Key Concepts (Quick)
+External IP → Public internet access (we will NOT use this)
+Private IP → Internal network only
+Private Google Access → Allows VM to access Google APIs without internet
+🚀 STEP-BY-STEP GUIDE
+✅ Step 1: Enable Private Google Access
+
+Before creating VM, you must enable this on your subnet.
+
+Do this:
+Go to:
+VPC network → VPC networks
+Click your VPC → custom-vpc
+Click subnet:
+subnet-us (or whichever you will use)
+✏️ Edit subnet
+Click Edit
+Find:
+Private Google Access
+Turn it:
+✅ ON
+Click Save
+✅ Step 2: Create Virtual Machine
+Go to:
+Compute Engine → VM instances
+Click Create Instance
+🧾 Fill VM Details
+🔹 Basic Info
+Field	Value
+Name	vm-private
+Region	us-central1
+Zone	any (e.g., us-central1-a)
+🔹 Machine Configuration
+Field	Value
+Series	E2
+Machine Type	e2-micro (or default)
+🔹 Networking (IMPORTANT 🔥)
+
+Scroll to Networking
+
+Click:
+👉 Networking, disks, security, management, sole tenancy
+
+🔹 Network Settings
+Field	Value
+Network	custom-vpc
+Subnet	subnet-us
+❌ Disable External IP (VERY IMPORTANT)
+
+Find:
+External IPv4 address
+
+👉 Change it to:
+
+None
+
+This ensures:
+🚫 No internet access
+🔒 Fully private VM
+
+✅ Step 3: Create VM
+
+Click:
+👉 Create
+
+🎉 DONE!
+
+You now have:
+
+A VM with:
+✅ Private IP only
+❌ No external IP
+✅ Secure access to Google services via Private Google Access
+🔍 How to Verify
+Go to VM instances
+Check your VM:
+External IP → ❌ None
+Internal IP → ✅ Present
